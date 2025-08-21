@@ -6,6 +6,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const routesPath = path.join(__dirname, 'routes.json');
 
+app.get('/', (req, res) => {
+  res.setHeader('Content-Type', 'text/html');
+  res.send('<h1>Bienvenido al acortador de URLs</h1><p>El servicio está funcionando correctamente.</p>');
+});
+
 app.get('/:code', (req, res) => {
   fs.readFile(routesPath, 'utf8', (err, data) => {
     if (err) {
